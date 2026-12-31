@@ -1,0 +1,9 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Company>晨禾數位科技</Company>
+    <Product>OPTIX PRO</Product>
+  </PropertyGroup>
+</Project>

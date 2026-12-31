@@ -1,0 +1,153 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+ <!-- ═════════ OPTIX PRO 設計權杖 ═════════
+      珍珠白 Pearl ｜ 深海藍 Navy ｜ 鈦金銀 Titanium ｜ 香檳金 Champagne -->
+
+ <!-- 深海藍 -->
+ <Color x:Key="C.Navy950">#061A2E</Color>
+ <Color x:Key="C.Navy900">#0A2744</Color>
+ <Color x:Key="C.Navy800">#12355A</Color>
+ <Color x:Key="C.Navy700">#1C4673</Color>
+ <Color x:Key="C.Navy600">#285C93</Color>
+ <Color x:Key="C.Navy500">#3A74B0</Color>
+ <Color x:Key="C.Navy100">#E3ECF6</Color>
+ <Color x:Key="C.Navy050">#F1F5FA</Color>
+ <!-- 鈦金銀 -->
+ <Color x:Key="C.Ti700">#55687B</Color>
+ <Color x:Key="C.Ti500">#8597A8</Color>
+ <Color x:Key="C.Ti400">#A9B7C4</Color>
+ <Color x:Key="C.Ti300">#C7D1DB</Color>
+ <Color x:Key="C.Ti200">#DCE3EA</Color>
+ <Color x:Key="C.Ti100">#EBEFF3</Color>
+ <!-- 珍珠白 -->
+ <Color x:Key="C.Pearl">#F6F8FB</Color>
+ <Color x:Key="C.PearlWarm">#FAF9F6</Color>
+ <Color x:Key="C.White">#FFFFFF</Color>
+ <!-- 香檳金（少量點綴） -->
+ <Color x:Key="C.Gold600">#A8834A</Color>
+ <Color x:Key="C.Gold500">#C9A465</Color>
+ <Color x:Key="C.Gold300">#E8CFA3</Color>
+ <Color x:Key="C.Gold100">#FBF4E6</Color>
+ <!-- 文字 -->
+ <Color x:Key="C.Ink">#14263A</Color>
+ <Color x:Key="C.InkSoft">#4A5E72</Color>
+ <Color x:Key="C.InkMuted">#7D8C9B</Color>
+ <!-- 語意 -->
+ <Color x:Key="C.Success">#2E7D5B</Color>
+ <Color x:Key="C.SuccessBg">#E5F3EC</Color>
+ <Color x:Key="C.Danger">#B3403A</Color>
+ <Color x:Key="C.DangerBg">#FBECEA</Color>
+ <Color x:Key="C.Warning">#9A6A12</Color>
+ <Color x:Key="C.WarningBg">#FCF3DF</Color>
+
+ <SolidColorBrush x:Key="B.Navy950" Color="{StaticResource C.Navy950}"/>
+ <SolidColorBrush x:Key="B.Navy900" Color="{StaticResource C.Navy900}"/>
+ <SolidColorBrush x:Key="B.Navy800" Color="{StaticResource C.Navy800}"/>
+ <SolidColorBrush x:Key="B.Navy700" Color="{StaticResource C.Navy700}"/>
+ <SolidColorBrush x:Key="B.Navy600" Color="{StaticResource C.Navy600}"/>
+ <SolidColorBrush x:Key="B.Navy500" Color="{StaticResource C.Navy500}"/>
+ <SolidColorBrush x:Key="B.Navy100" Color="{StaticResource C.Navy100}"/>
+ <SolidColorBrush x:Key="B.Navy050" Color="{StaticResource C.Navy050}"/>
+ <SolidColorBrush x:Key="B.Ti700" Color="{StaticResource C.Ti700}"/>
+ <SolidColorBrush x:Key="B.Ti500" Color="{StaticResource C.Ti500}"/>
+ <SolidColorBrush x:Key="B.Ti400" Color="{StaticResource C.Ti400}"/>
+ <SolidColorBrush x:Key="B.Ti300" Color="{StaticResource C.Ti300}"/>
+ <SolidColorBrush x:Key="B.Ti200" Color="{StaticResource C.Ti200}"/>
+ <SolidColorBrush x:Key="B.Ti100" Color="{StaticResource C.Ti100}"/>
+ <SolidColorBrush x:Key="B.Pearl" Color="{StaticResource C.Pearl}"/>
+ <SolidColorBrush x:Key="B.PearlWarm" Color="{StaticResource C.PearlWarm}"/>
+ <SolidColorBrush x:Key="B.White" Color="{StaticResource C.White}"/>
+ <SolidColorBrush x:Key="B.Gold600" Color="{StaticResource C.Gold600}"/>
+ <SolidColorBrush x:Key="B.Gold500" Color="{StaticResource C.Gold500}"/>
+ <SolidColorBrush x:Key="B.Gold300" Color="{StaticResource C.Gold300}"/>
+ <SolidColorBrush x:Key="B.Gold100" Color="{StaticResource C.Gold100}"/>
+ <SolidColorBrush x:Key="B.Ink" Color="{StaticResource C.Ink}"/>
+ <SolidColorBrush x:Key="B.InkSoft" Color="{StaticResource C.InkSoft}"/>
+ <SolidColorBrush x:Key="B.InkMuted" Color="{StaticResource C.InkMuted}"/>
+ <SolidColorBrush x:Key="B.Success" Color="{StaticResource C.Success}"/>
+ <SolidColorBrush x:Key="B.SuccessBg" Color="{StaticResource C.SuccessBg}"/>
+ <SolidColorBrush x:Key="B.Danger" Color="{StaticResource C.Danger}"/>
+ <SolidColorBrush x:Key="B.DangerBg" Color="{StaticResource C.DangerBg}"/>
+ <SolidColorBrush x:Key="B.Warning" Color="{StaticResource C.Warning}"/>
+ <SolidColorBrush x:Key="B.WarningBg" Color="{StaticResource C.WarningBg}"/>
+
+ <!-- 互動狀態 -->
+ <SolidColorBrush x:Key="B.Border" Color="#CBD5DF"/>
+ <SolidColorBrush x:Key="B.BorderSoft" Color="#E1E7ED"/>
+ <SolidColorBrush x:Key="B.BorderHover" Color="#8FA3B8"/>
+ <SolidColorBrush x:Key="B.Focus" Color="{StaticResource C.Gold500}"/>
+ <SolidColorBrush x:Key="B.FocusRing" Color="#55C9A465"/>
+ <SolidColorBrush x:Key="B.Hover" Color="#EEF3F8"/>
+ <SolidColorBrush x:Key="B.Selected" Color="#DCE8F5"/>
+ <SolidColorBrush x:Key="B.SelectedStrong" Color="{StaticResource C.Navy700}"/>
+ <SolidColorBrush x:Key="B.Disabled" Color="#EEF1F4"/>
+ <SolidColorBrush x:Key="B.DisabledText" Color="#9AA7B4"/>
+ <SolidColorBrush x:Key="B.RowAlt" Color="#F7F9FC"/>
+ <SolidColorBrush x:Key="B.GridLine" Color="#E6EBF0"/>
+
+ <!-- 漸層：鈦金屬標題、深海藍頂列、香檳金主要動作 -->
+ <LinearGradientBrush x:Key="G.TopBar" StartPoint="0,0" EndPoint="0,1">
+  <GradientStop Color="#0F3157" Offset="0"/>
+  <GradientStop Color="#0A2744" Offset="1"/>
+ </LinearGradientBrush>
+ <LinearGradientBrush x:Key="G.Header" StartPoint="0,0" EndPoint="0,1">
+  <GradientStop Color="#F4F7FA" Offset="0"/>
+  <GradientStop Color="#E7EDF3" Offset="1"/>
+ </LinearGradientBrush>
+ <LinearGradientBrush x:Key="G.CardHead" StartPoint="0,0" EndPoint="1,0">
+  <GradientStop Color="#12355A" Offset="0"/>
+  <GradientStop Color="#1C4673" Offset="1"/>
+ </LinearGradientBrush>
+ <LinearGradientBrush x:Key="G.Gold" StartPoint="0,0" EndPoint="0,1">
+  <GradientStop Color="#F1DDB6" Offset="0"/>
+  <GradientStop Color="#D6B57A" Offset="1"/>
+ </LinearGradientBrush>
+ <LinearGradientBrush x:Key="G.GoldHover" StartPoint="0,0" EndPoint="0,1">
+  <GradientStop Color="#F6E6C6" Offset="0"/>
+  <GradientStop Color="#DFC18A" Offset="1"/>
+ </LinearGradientBrush>
+ <LinearGradientBrush x:Key="G.Navy" StartPoint="0,0" EndPoint="0,1">
+  <GradientStop Color="#1F4C7C" Offset="0"/>
+  <GradientStop Color="#12355A" Offset="1"/>
+ </LinearGradientBrush>
+ <LinearGradientBrush x:Key="G.Titanium" StartPoint="0,0" EndPoint="0,1">
+  <GradientStop Color="#FFFFFF" Offset="0"/>
+  <GradientStop Color="#EDF1F5" Offset="1"/>
+ </LinearGradientBrush>
+ <LinearGradientBrush x:Key="G.GoldLine" StartPoint="0,0" EndPoint="1,0">
+  <GradientStop Color="#00C9A465" Offset="0"/>
+  <GradientStop Color="#C9A465" Offset=".5"/>
+  <GradientStop Color="#00C9A465" Offset="1"/>
+ </LinearGradientBrush>
+
+ <!-- 字型 -->
+ <FontFamily x:Key="F.Ui">Microsoft JhengHei UI, Segoe UI</FontFamily>
+ <FontFamily x:Key="F.Num">Segoe UI, Microsoft JhengHei UI</FontFamily>
+ <FontFamily x:Key="F.Brand">Segoe UI Semibold, Segoe UI</FontFamily>
+ <sys:Double x:Key="T.Caption">11.5</sys:Double>
+ <sys:Double x:Key="T.Small">12.5</sys:Double>
+ <sys:Double x:Key="T.Body">13.5</sys:Double>
+ <sys:Double x:Key="T.Title">15</sys:Double>
+ <sys:Double x:Key="T.Heading">18</sys:Double>
+ <sys:Double x:Key="T.Display">24</sys:Double>
+
+ <!-- 間距與尺寸 -->
+ <sys:Double x:Key="S.ControlHeight">34</sys:Double>
+ <sys:Double x:Key="S.RowHeight">32</sys:Double>
+ <sys:Double x:Key="S.HeaderHeight">34</sys:Double>
+ <CornerRadius x:Key="R.Control">8</CornerRadius>
+ <CornerRadius x:Key="R.Card">10</CornerRadius>
+ <Thickness x:Key="P.Control">12,0,12,0</Thickness>
+ <Thickness x:Key="P.Card">14,12,14,14</Thickness>
+
+ <DropShadowEffect x:Key="E.Card" BlurRadius="22" ShadowDepth="5" Direction="270" Opacity="0.28" Color="#04101F"/>
+ <DropShadowEffect x:Key="E.Popup" BlurRadius="18" ShadowDepth="4" Direction="270" Opacity="0.20" Color="#0A2744"/>
+ <DropShadowEffect x:Key="E.Dialog" BlurRadius="28" ShadowDepth="6" Direction="270" Opacity="0.28" Color="#061A2E"/>
+
+ <!-- 相容舊鍵（Brand.xaml） -->
+ <SolidColorBrush x:Key="Navy" Color="{StaticResource C.Navy900}"/>
+ <SolidColorBrush x:Key="Gold" Color="{StaticResource C.Gold300}"/>
+ <SolidColorBrush x:Key="Silver" Color="{StaticResource C.Ti400}"/>
+ <SolidColorBrush x:Key="Pearl" Color="{StaticResource C.Pearl}"/>
+</ResourceDictionary>

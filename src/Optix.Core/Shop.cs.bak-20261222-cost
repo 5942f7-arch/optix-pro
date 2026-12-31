@@ -1,0 +1,80 @@
+namespace Optix.Core;
+
+public record Member(string Phone,string Name,string Level,string Family,string Follow,string Number="",string Birthday="",bool Active=true,string Notes="");
+public record Relative(string Phone,string Name,string Relation,string Contact,string Note);
+public record Service(string Phone,string Item,string Kind,DateTime Date,DateTime Until,string Note,bool Done=false);
+public record Reminder(string Phone,string Subject,DateTime Due,string Note,bool Done=false);
+public record Product(string Code,string Name,string Brand,string Category,decimal Price,int Minimum);
+public record Exam(string Phone,string Right,string Left,string Frame,string Lens,DateTime Date);
+public record Line(string Code,int Qty,decimal Price);
+public record Sale(string Number,string Phone,List<Line> Lines,decimal Discount,DateTime Date,string Clerk,bool Held=false,bool Returned=false,string Prescription="")
+{
+    public decimal Total=>Lines.Sum(x=>x.Price*x.Qty)-Discount;
+}
+public record Payment(string Number,decimal Amount,string Method,string Clerk,DateTime Date);
+public record Movement(string Code,int Qty,decimal Cost,string Source,string Clerk,DateTime Date);
+public record Branding(string Name,string Logo,string Background);
+public record Shift(string Clerk,int Through,decimal Net,decimal Cash,decimal Actual,DateTime Closed);
+public sealed class Shop
+{
+    public List<Shift> Shifts {get;set;}=[];
+    public List<Relative> Relatives {get;set;}=[];
+    public List<Service> Services {get;set;}=[];
+    public List<Reminder> Reminders {get;set;}=[];
+    public Payment[] Pending(string clerk)=>Payments.Skip(Shifts.LastOrDefault(x=>x.Clerk==clerk)?.Through??0).Where(x=>x.Clerk==clerk).ToArray();
+    public void CloseShift(string clerk,decimal actual){
+        var rows=Pending(clerk);
+        Need(rows.Length>0 && decimal.Round(actual,2)==actual,"本班無新收退款或金額格式錯誤");
+        Shifts.Add(new(clerk,Payments.Count,rows.Sum(x=>x.Amount),rows.Where(x=>x.Method=="現金").Sum(x=>x.Amount),actual,DateTime.Now));
+    }
+    public int Revision {get;set;}
+    public Dictionary<string,Member> Members {get;set;}=new();
+    public Dictionary<string,string> Suppliers {get;set;}=new();
+    public Dictionary<string,Product> Products {get;set;}=new();
+    public List<Exam> Exams {get;set;}=[];
+    public List<Sale> Sales {get;set;}=[];
+    public List<Payment> Payments {get;set;}=[];
+    public List<Movement> Moves {get;set;}=[];
+    public Branding Brand {get;set;}=new("","","");
+    public int Stock(string code)=>Moves.Where(m=>m.Code==code).Sum(m=>m.Qty);
+    public decimal Paid(string id)=>Payments.Where(p=>p.Number==id).Sum(p=>p.Amount);
+    public decimal Due(Sale s)=>s.Returned||s.Held?0:s.Total-Paid(s.Number);
+    public decimal Revenue=>Sales.Where(s=>!s.Returned&&!s.Held).Sum(s=>s.Total);
+    static void Need(bool ok,string error){if(!ok)throw new ArgumentException(error);}
+    static bool Money(decimal n)=>n>=0 && n<=999999999 && decimal.Round(n,2)==n;
+    public void Receive(string code,int qty,decimal cost,string supplier,string clerk)
+    {
+        Need(Products.ContainsKey(code)&&Suppliers.ContainsKey(supplier),"請確認條碼及廠商");
+        Need(qty is >0 and <=100000 && Money(cost),"數量或成本錯誤");
+        Moves.Add(new(code,qty,cost,supplier,clerk,DateTime.Now));
+    }
+    public void Sell(Sale s,decimal amount,string method)
+    {
+        Need(!s.Returned && s.Lines.Count>0 && !Sales.Any(x=>x.Number==s.Number),"空白或重複單據");
+        Need(s.Phone==""||Members.ContainsKey(s.Phone),"查無會員");
+        Need(s.Lines.All(l=>Products.TryGetValue(l.Code,out var p)&&p.Price==l.Price&&Money(l.Price)&&l.Qty is >0 and <=100000),"商品或售價已變更");
+        Need(Money(s.Discount)&&Money(s.Total)&&Money(amount)&&amount<=s.Total&&(!s.Held||amount==0),"折扣或收款金額錯誤");
+        foreach(var g in s.Lines.GroupBy(l=>l.Code))
+            Need(s.Held||Stock(g.Key)>=g.Sum(l=>l.Qty),g.Key+" 庫存不足");
+        Sales.Add(s);
+        if(s.Held)return;
+        foreach(var l in s.Lines) Moves.Add(new(l.Code,-l.Qty,0,s.Number,s.Clerk,s.Date));
+        if(amount>0)Pay(s.Number,amount,method,s.Clerk);
+    }
+    public void Pay(string id,decimal amount,string method,string clerk)
+    {
+        var s=Sales.SingleOrDefault(x=>x.Number==id)??throw new ArgumentException("查無單據");
+        Need(!s.Held&&!s.Returned&&amount!=0&&Money(Math.Abs(amount))&&amount<=Due(s)&&Paid(id)+amount>=0,"不可超收、超退或重複收款");
+        Payments.Add(new(id,amount,method,clerk,DateTime.Now));
+    }
+    public void Return(string id,string method,string clerk)
+    {
+        int i=Sales.FindIndex(x=>x.Number==id&&!x.Held&&!x.Returned);
+        Need(i>=0,"無法退貨");
+        var s=Sales[i];
+        if(Paid(id)>0)Pay(id,-Paid(id),method,clerk);
+        foreach(var l in s.Lines)Moves.Add(new(l.Code,l.Qty,0,id,clerk,DateTime.Now));
+        Sales[i]=s with{Returned=true};
+    }
+}
+

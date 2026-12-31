@@ -1,0 +1,10 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <!-- OPTIX PRO 全域設計系統入口：權杖 → 圖示 → 控制項。 -->
+ <ResourceDictionary.MergedDictionaries>
+  <ResourceDictionary Source="pack://application:,,,/Fluent;component/Themes/Generic.xaml"/>
+  <ResourceDictionary Source="Themes/Tokens.xaml"/>
+  <ResourceDictionary Source="Themes/Icons.xaml"/>
+  <ResourceDictionary Source="Themes/Controls.xaml"/>
+ </ResourceDictionary.MergedDictionaries>
+ <BooleanToVisibilityConverter x:Key="Visible"/>
+</ResourceDictionary>

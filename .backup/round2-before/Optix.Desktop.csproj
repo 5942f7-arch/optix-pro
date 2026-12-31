@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Version>1.1.1</Version><UseWPF>true</UseWPF>
+    <OutputType>WinExe</OutputType>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Optix.Storage/Optix.Storage.csproj" />
+    <Content Include="../../assets/reference/login_design.png" Link="assets/login_design.png" CopyToOutputDirectory="PreserveNewest"/>
+    <Content Include="../../assets/reference/main_design.png" Link="assets/main_design.png" CopyToOutputDirectory="PreserveNewest"/>
+  </ItemGroup>
+</Project>

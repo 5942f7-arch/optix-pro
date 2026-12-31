@@ -1,0 +1,13 @@
+.tools/
+logs/
+**/bin/
+**/obj/
+.vs/
+*.db*
+*.sqlite*
+*.pfx
+.env*
+node_modules/
+dist/
+
+tools-private/

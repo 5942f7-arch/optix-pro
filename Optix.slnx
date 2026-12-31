@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/tests/">
+    <Project Path="tests/Optix.UiTests/Optix.UiTests.csproj" />
+  </Folder>
+  <Project Path="src/Optix.Core/Optix.Core.csproj" />
+  <Project Path="src/Optix.Storage/Optix.Storage.csproj" />
+  <Project Path="src/Optix.Desktop/Optix.Desktop.csproj" />
+  <Project Path="tests/Optix.Tests/Optix.Tests.csproj" />
+</Solution>

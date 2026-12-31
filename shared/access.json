@@ -1,0 +1,6 @@
+{
+  "owner": ["organization.read", "organization.write", "shop.work", "staff.read", "staff.create"],
+  "manager": ["organization.read", "organization.write", "shop.work", "staff.read"],
+  "viewer": ["organization.read"]
+}
+

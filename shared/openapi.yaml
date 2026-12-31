@@ -1,0 +1,26 @@
+openapi: 3.1.0
+info:
+  title: OPTIX PRO 工作區契約草案
+  version: 0.1.0
+paths:
+  /v1/workspace:
+    get:
+      description: 尚未上線。僅以伺服器驗證的工作階段判定企業與權限。
+      security:
+        - session: []
+      responses:
+        '200':
+          description: 目前企業下的可見資料，缺少 staff.read 權限時 staff 為空陣列。
+          content:
+            application/json:
+              schema:
+                $ref: ./workspace.schema.json
+        '401':
+          description: 未登入或帳號停用
+        '403':
+          description: 缺少組織讀取權限
+components:
+  securitySchemes:
+    session:
+      type: http
+      scheme: bearer

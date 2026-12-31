@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  
+  <ItemGroup>
+    
+    <EmbeddedResource Include="../../shared/access.json" LogicalName="access.json" />
+  </ItemGroup>
+</Project>

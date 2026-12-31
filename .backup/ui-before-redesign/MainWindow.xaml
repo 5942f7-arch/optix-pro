@@ -1,0 +1,104 @@
+<Window x:Class="Optix.Desktop.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="OPTIX PRO ｜ 晨禾數位科技" Width="1180" Height="700" MinWidth="1060" MinHeight="620" WindowStartupLocation="CenterScreen"
+ FontFamily="Microsoft JhengHei UI" FontSize="15" Background="{StaticResource Pearl}" Foreground="{StaticResource Navy}" PreviewKeyDown="Navigate">
+ <Grid Background="{StaticResource Pearl}">
+  <Grid.ColumnDefinitions><ColumnDefinition Width="360"/><ColumnDefinition/></Grid.ColumnDefinitions>
+  <Grid Background="{StaticResource Navy}" TextElement.Foreground="White" ClipToBounds="True">
+   <StackPanel Margin="30,40">
+    <TextBlock FontFamily="Segoe UI" FontWeight="Bold" FontSize="33">OPTIX <Run Foreground="{StaticResource Gold}" FontWeight="Light">PRO</Run></TextBlock>
+    <TextBlock Foreground="#C2D2E0" Margin="0,8">眼鏡門市專業管理系統</TextBlock>
+   </StackPanel>
+   <Image Name="Showcase" Stretch="UniformToFill" Margin="0,120,0,110"/><Canvas Name="Fallback" Width="270" Height="320" IsHitTestVisible="False">
+    <Canvas.Resources>
+     <LinearGradientBrush x:Key="Metal" StartPoint="0,0" EndPoint="1,0.8">
+      <GradientStop Color="#5C7893" Offset="0"/><GradientStop Color="#FFFFFF" Offset=".35"/><GradientStop Color="#7896B1" Offset=".57"/><GradientStop Color="#E5CBA2" Offset="1"/>
+     </LinearGradientBrush>
+     <RadialGradientBrush x:Key="Glass" GradientOrigin=".25,.2">
+      <GradientStop Color="#46729A" Offset="0"/><GradientStop Color="#103758" Offset="1"/>
+     </RadialGradientBrush>
+    </Canvas.Resources>
+    <Ellipse Width="310" Height="310" Canvas.Left="-20" Stroke="#355472"/>
+    <Ellipse Width="254" Height="254" Canvas.Left="8" Canvas.Top="28" Stroke="#355472" StrokeDashArray="1 5"/>
+    <Path Data="M 135,0 V 80 M 135,230 V 310 M 0,155 H 35 M 235,155 H 270" Stroke="{StaticResource Gold}"/>
+    <Path Data="M 23,128 Q 70,113 119,132 C 118,204 45,218 32,161 Z M 247,128 Q 200,113 151,132 C 152,204 225,218 238,161 Z" Stroke="{StaticResource Metal}" StrokeThickness="5" Fill="{StaticResource Glass}"/>
+    <Path Data="M 118,138 Q 135,128 152,138 M 14,132 H 25 M 245,132 H 256" Stroke="{StaticResource Gold}" StrokeThickness="5"/>
+    <Path Data="M 45,139 Q 63,133 83,135 M 168,139 Q 186,133 206,135" Stroke="#88BDD5" StrokeThickness="2"/>
+   </Canvas>
+   <StackPanel VerticalAlignment="Bottom" Margin="30,36">
+    <TextBlock Foreground="{StaticResource Gold}" Text="{Binding Identity}" TextWrapping="Wrap" MaxHeight="64"/>
+    <TextBlock Margin="0,10,0,0" FontSize="13" Foreground="#BFCDDA">晨禾數位科技</TextBlock>
+   </StackPanel>
+  </Grid>
+  <Grid Grid.Column="1" Margin="34,32,34,20">
+   <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="48"/></Grid.RowDefinitions>
+   <StackPanel Width="390" VerticalAlignment="Center" Visibility="{Binding SignedOut,Converter={StaticResource Visible}}">
+    <TextBlock Style="{StaticResource Heading}" Text="{Binding Title}"/>
+    <TextBlock Foreground="#52697D" Text="{Binding Hint}" TextWrapping="Wrap" Margin="0,0,0,25"/>
+    <TextBlock Text="企業名稱"/><TextBox Name="Tenant" MaxLength="80"/>
+    <TextBlock Text="員工帳號"/><TextBox Name="LoginName" MaxLength="80"/>
+    <TextBlock Text="密碼"/><PasswordBox Name="Secret" MaxLength="128"/>
+    <Button Name="SignIn" Content="{Binding Action}" Click="Authenticate" Margin="0,10,0,0"/>
+   </StackPanel>
+   <DockPanel Visibility="{Binding SignedIn,Converter={StaticResource Visible}}">
+    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,14">
+     <Button Name="SignOutButton" DockPanel.Dock="Right" Content="登出" Click="Logout"/>
+     <Button DockPanel.Dock="Right" Content="重新整理" Click="Reload" Margin="0,0,10,0"/>
+     <Button DockPanel.Dock="Right" Content="門市首頁" Click="OpenShop" Margin="0,0,10,0" Visibility="{Binding CanShop,Converter={StaticResource Visible}}"/><TextBlock Style="{StaticResource Heading}" Text="企業設定"/>
+    </DockPanel>
+    <Button DockPanel.Dock="Top" Content="系統設定　｜　公司・門市・員工管理・角色權限・品牌・操作紀錄" Click="Manage" Margin="0,0,0,10" Visibility="{Binding CanCreate,Converter={StaticResource Visible}}"/>
+    <TabControl Name="Tabs" Padding="16" BorderBrush="{StaticResource Silver}">
+     <TabItem Header="組織架構" Padding="18,9">
+      <DockPanel Margin="0,12,0,0">
+       <StackPanel DockPanel.Dock="Bottom" Visibility="{Binding CanWrite,Converter={StaticResource Visible}}" Margin="0,14,0,0">
+        <StackPanel Visibility="{Binding NeedsParent,Converter={StaticResource Visible}}">
+         <TextBlock Text="所屬單位"/><ComboBox Name="ParentUnit" ItemsSource="{Binding Parents}" DisplayMemberPath="Path"/>
+        </StackPanel>
+        <DockPanel>
+         <StackPanel Width="120" Margin="0,0,12,0">
+          <TextBlock Text="類型"/><ComboBox Name="Kind" SelectedIndex="{Binding KindIndex}" SelectionChanged="ChangeKind">
+           <ComboBoxItem Content="公司"/><ComboBoxItem Content="門市"/><ComboBoxItem Content="倉庫"/>
+          </ComboBox>
+         </StackPanel>
+         <Button DockPanel.Dock="Right" Content="新增單位" Name="SaveUnit" Click="Add" Margin="12,10,0,0"/>
+         <StackPanel><TextBlock Text="單位名稱"/><TextBox Name="UnitName" MaxLength="80"/></StackPanel>
+        </DockPanel>
+       </StackPanel>
+       <TextBlock DockPanel.Dock="Top" Text="依序建立公司、門市及倉庫。" Margin="0,0,0,12"/>
+       <DataGrid ItemsSource="{Binding Rows}">
+        <DataGrid.Columns>
+         <DataGridTextColumn Header="類型" Binding="{Binding Type}" Width="90"/>
+         <DataGridTextColumn Header="組織路徑" Binding="{Binding Path}" Width="*" MinWidth="340"/>
+        </DataGrid.Columns>
+       </DataGrid>
+      </DockPanel>
+     </TabItem>
+     <TabItem Header="員工權限" Padding="18,9" Visibility="Collapsed">
+      <DockPanel Margin="0,12,0,0">
+       <StackPanel DockPanel.Dock="Bottom" Visibility="{Binding CanCreate,Converter={StaticResource Visible}}" Margin="0,14,0,0">
+        <TextBlock TextWrapping="Wrap" Text="主管可操作全企業門市、維護組織及查看員工。唯讀人員僅能查看組織。" Margin="0,0,0,10"/>
+        <DockPanel>
+         <Button DockPanel.Dock="Right" Margin="10,10,0,0" Click="ApplyRole" Content="套用角色至選取員工"/><StackPanel Width="150" Margin="0,0,12,0">
+          <TextBlock Text="企業內角色"/><ComboBox Name="Role" SelectedIndex="0"><ComboBoxItem Content="唯讀人員"/><ComboBoxItem Content="門市主管"/></ComboBox>
+         </StackPanel>
+         <StackPanel><TextBlock Text="新員工帳號"/><TextBox Name="NewLogin" MaxLength="80"/></StackPanel>
+        </DockPanel>
+        <DockPanel>
+         <Button Name="SaveStaff" DockPanel.Dock="Right" Content="新增員工" Click="Create" Margin="12,10,0,0"/>
+         <StackPanel><TextBlock Text="密碼（至少 12 字元）"/><PasswordBox Name="NewSecret" MaxLength="128"/></StackPanel>
+        </DockPanel>
+       </StackPanel>
+       <DataGrid Name="Accounts" ItemsSource="{Binding Employees}"><DataGrid.Columns>
+        <DataGridTextColumn Header="帳號" Binding="{Binding Login}" Width="*"/>
+        <DataGridTextColumn Header="角色" Binding="{Binding Title}" Width="180"/>
+       </DataGrid.Columns></DataGrid>
+      </DockPanel>
+     </TabItem>
+    </TabControl>
+   </DockPanel>
+   <TextBlock Grid.Row="1" Name="Status" TextWrapping="Wrap" VerticalAlignment="Center"/>
+  </Grid>
+ </Grid>
+</Window>
+
+
+
