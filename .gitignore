@@ -11,3 +11,5 @@ node_modules/
 dist/
 
 tools-private/
+.backup/
+Developer-Admin.cmd*
